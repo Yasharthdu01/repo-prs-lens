@@ -1,0 +1,8 @@
+[
+  {
+    "repo_id": 1,
+    "changed": "backend/app/core/config.py",
+    "expected": ["backend/app/api/deps.py", "backend/app/core/db.py", "backend/app/main.py"],
+    "note": "Write the expected list by hand: grep the repo for imports of the changed file. 15 cases is enough."
+  }
+]

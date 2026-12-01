@@ -1,0 +1,8 @@
+[
+  {
+    "repo_id": 1,
+    "question": "Where are user passwords hashed?",
+    "expected_files": ["backend/app/core/security.py"],
+    "note": "Pick questions you can answer yourself from the code. Aim for 30 across 3 repos."
+  }
+]
