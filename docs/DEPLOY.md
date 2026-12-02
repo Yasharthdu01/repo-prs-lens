@@ -22,9 +22,11 @@ Any OpenAI-compatible provider works. With Google Gemini (free tier, key from Go
 ```
 LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 LLM_API_KEY=<your key>
-LLM_MODEL_FAST=<a Flash-Lite or Flash model name from AI Studio>
-LLM_MODEL_STRONG=<a Flash model name from AI Studio>
+LLM_MODEL_FAST=gemini-3.1-flash-lite
+LLM_MODEL_STRONG=gemini-3.1-flash-lite
 ```
+
+Use a model that Google's pricing page lists as **free of charge**. A model without a free tier (for example `gemini-3.8-flash` at the time of writing) answers every call with `503 Service Unavailable` on a free key.
 
 Free tiers allow only a few requests per minute. Keep `SUMMARY_CONCURRENCY=1` or `2` and index small repos first (under 200 files). Each file costs one LLM call. If the provider rejects `response_format`, set `LLM_JSON_MODE=false`; the client still parses JSON from the reply.
 
@@ -98,5 +100,6 @@ Without the app you can still review any public PR from the dashboard. Comments 
 | Repo stuck on "Waiting for a worker" | `QUEUE_MODE=rq` but no worker is running, or the worker can't reach Redis |
 | Indexing fails with `LLM API error 429` | Rate limit: lower `SUMMARY_CONCURRENCY`, use a smaller repo, or a paid key |
 | `LLM API error 400` mentioning response_format | set `LLM_JSON_MODE=false` |
+| Every Gemini call returns 503 | the model has no free tier on your key: switch to one listed as free (e.g. `gemini-3.1-flash-lite`) |
 | Webhook deliveries show 401 | the webhook secret differs between GitHub and the API |
 | Reviews appear in the dashboard but not on GitHub | the app is not installed on that repo, or `GITHUB_APP_PRIVATE_KEY` is malformed |
