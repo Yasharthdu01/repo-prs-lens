@@ -113,6 +113,9 @@ The end-to-end test builds a real two-language git repo with a `refs/pull/1/head
 
 ## Deployment
 
+Step-by-step guide, free and paid setups: **[docs/DEPLOY.md](docs/DEPLOY.md)**. `render.yaml` deploys the free API setup as a Render Blueprint.
+
+
 | Part | Suggested host |
 | --- | --- |
 | Web | Vercel (set `NEXT_PUBLIC_API_URL`) |

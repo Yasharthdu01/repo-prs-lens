@@ -211,9 +211,11 @@ class LLMClient:
             started,
         )
 
-    def _post_with_retry(self, body: dict, attempts: int = 3) -> dict:
+    def _post_with_retry(self, body: dict, attempts: int = 5) -> dict:
+        """Retry timeouts, 429 rate limits and 5xx with backoff. Free LLM tiers rate-limit hard."""
         url = self.s.llm_base_url.rstrip("/") + "/chat/completions"
         for attempt in range(attempts):
+            wait = min(30.0, 2.0 ** (attempt + 1)) + random.random()
             try:
                 resp = self._http.post(url, headers=self._headers(), json=body)
             except httpx.TransportError as err:
@@ -225,7 +227,10 @@ class LLMClient:
                 retryable = resp.status_code in (408, 409, 429) or resp.status_code >= 500
                 if not retryable or attempt == attempts - 1:
                     raise LLMError(f"LLM API error {resp.status_code}: {resp.text[:300]}")
-            time.sleep(min(20, 2 ** (attempt + 1)) + random.random())
+                retry_after = resp.headers.get("retry-after", "")
+                if retry_after.replace(".", "", 1).isdigit():
+                    wait = min(60.0, float(retry_after)) + random.random()
+            time.sleep(wait)
         raise LLMError("LLM request failed")
 
     def _openai_stream(self, messages, model, max_tokens):
