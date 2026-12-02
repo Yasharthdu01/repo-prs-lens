@@ -5,6 +5,7 @@ services:
     name: repolens-api
     runtime: docker
     plan: free
+    region: singapore # next to the Neon database (AWS Singapore)
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/health
