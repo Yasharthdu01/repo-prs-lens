@@ -1,0 +1,10 @@
+frontend
+docs
+eval
+.github
+**/.venv
+**/__pycache__
+**/*.db
+**/.data
+backend/tests
+.env

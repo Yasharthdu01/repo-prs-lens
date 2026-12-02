@@ -6,8 +6,8 @@ services:
     runtime: docker
     plan: free
     region: singapore # next to the Neon database (AWS Singapore)
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     autoDeployTrigger: commit
     envVars:
